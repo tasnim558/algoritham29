@@ -1,0 +1,75 @@
+
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node *left;
+    Node *right;
+};
+
+Node* createTree()
+{
+    int value;
+    cin >> value;
+
+    if(value == -1)
+    {
+        return NULL;
+    }
+
+    Node *newNode = new Node();
+
+    newNode->data = value;
+
+    cout << "Enter left child of " << value << ": ";
+    newNode->left = createTree();
+
+    cout << "Enter right child of " << value << ": ";
+    newNode->right = createTree();
+
+    return newNode;
+}
+
+bool hasPathSum(Node *root, int targetSum)
+{
+    if(root == NULL)
+    {
+        return false;
+    }
+
+    if(root->left == NULL && root->right == NULL)
+    {
+        return targetSum == root->data;
+    }
+
+    int remaining = targetSum - root->data;
+
+    return hasPathSum(root->left, remaining) ||
+           hasPathSum(root->right, remaining);
+}
+
+int main()
+{
+    Node *root;
+
+    cout << "Enter root value: ";
+    root = createTree();
+
+    int targetSum;
+
+    cout << "\nEnter target sum: ";
+    cin >> targetSum;
+
+    if(hasPathSum(root, targetSum))
+    {
+        cout << "Output: true";
+    }
+    else
+    {
+        cout << "Output: false";
+    }
+
+    return 0;
+}
