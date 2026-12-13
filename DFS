@@ -32,8 +32,13 @@ int main()
         }
     }
 
+    int start;
+
+    cout << "Enter starting vertex: ";
+    cin >> start;
+
     cout << "\nDFS Traversal: ";
-    DFS(0);
+    DFS(start);
 
     cout << "\n\nGraph Connections:\n";
 
